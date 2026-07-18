@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pierre Ibrahim - Real Estate Expert</title>  <!-- 1-client name + job description -->  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      overflow: hidden;
+      background-color: #252424;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #drag-container {
+      transition: top 0.3s ease;
+      touch-action: none;
+      animation: fadeInUp 0.6s ease-out 0.5s both;
+      height: 50000px;
+    }
+
+    .dragging {
+      transition: none !important;
+    }
+
+    .buttons-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .button {
+      font-family: "Lilita One", sans-serif;
+      background-color: #fff;
+      color: #000;
+      padding: 10px 10px;
+      margin: 8px 0;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 20px;
+      transition: background-color 0.3s, transform 0.3s;
+      width: 260px;
+      display: block;
+      text-align: center;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      background-color: #000;
+      color: #fff;
+    }
+
+    .social-icons {
+      margin-bottom: -10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-icons img {
+      width: 30px;
+      margin: 5px;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.2);
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 900;
+    }
+
+    .menu-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      animation: scaleIn 0.8s ease-out 6.2s;
+      animation-fill-mode: both;
+      z-index: 1001;
+      transition: background-color 0.3s;
+    }
+
+    .menu-button img {
+      width: 52px;
+      height: 52px;
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .menu-button:hover img {
+      transform: scale(1.1);
+      background-color: #fff;
+      border-radius: 50%;
+      content: url('menu.png');
+    }
+
+    .menu-items {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1001;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .menu-link {
+      background-color: #fff;
+      color: #000;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: "Lilita One", sans-serif;
+      font-size: 16px;
+      text-align: center;
+      transition: transform 0.3s, background-color 0.3s, color 0.3s;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .menu-link:hover {
+      transform: scale(1.1);
+      background-color: #000;
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="text-white font-sans">
+
+  <!-- Profile Section -->
+  <div class="relative h-screen overflow-hidden">
+    <img src="PierreIbrahim.jpeg" alt="profile pic" class="w-full object-cover max-h-[100vh]" /> <!-- 2-profile pic -->  
+
+    <!-- Draggable Content -->
+    <div id="drag-container"
+         style="top: 50vh"
+         class="absolute left-0 right-0 bg-black rounded-t-3xl pt-6 px-6 z-20">
+      <div class="w-20 h-1.5 bg-gray-600 mx-auto mb-4 rounded-full"></div>
+
+      <!-- Name & Title -->
+      <div class="text-center">
+        <h1 class="text-2xl font-bold">Pierre Ibrahim</h1>   <!-- 3-client name -->    
+        <p class="text-gray-400 text-sm">Real Estate Expert</p>   <!-- 4-job description -->  
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="buttons-section">
+	<a href="tel:+201272660507" class="button">Call Me</a>   <!-- 5-client number --> 
+        <a id="downloadContact" class="button">Save Contact</a>   <!-- 6-button2 ( link + button name ) -->   
+      </div>
+
+      <!-- Social Icons -->
+      <div class="social-icons">     <!-- 7-social media ( link + logo (https://www.flaticon.com/) + name ) -->
+        <a href="https://www.linkedin.com/in/pierre-ibrahim-19012721a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank"><img src="linkedin.png" alt="linkedin icon"/></a>
+	<a href="https://www.facebook.com/share/1Ns6oyGB4d/?mibextid=wwXIfr" target="_blank"><img src="facebook.png" alt="facebook icon"/></a>
+	<a href="https://www.instagram.com/pierre_ibrahiiim?igsh=MWdrZGtzOHJjcGZwaQ%3D%3D&utm_source=qr" target="_blank"><img src="instagram.png" alt="instagram icon"/></a>
+        <a href="https://wa.me/201272660507" target="_blank"><img src="whatsapp.png" alt="Whatsapp icon"/></a>
+	<a href="mailto:pierreibrahim62@gmail.com"><img src="gmail.png" alt="gmail icon"/></a>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-6 text-center text-sm text-gray-400">
+        This page was created by <a href="https://bio-klick.github.io/bio_klick/" class="underline text-white">Bio Klick</a>
+      </div>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <div id="overlay" onclick="toggleMenu()"></div>
+    <button class="menu-button" onclick="toggleMenu()">
+      <img src="menu (1).png" alt="Menu" id="menuIcon"/>
+    </button>
+
+    <div class="menu-items" id="menuItems">
+      <a href="#" class="menu-link" onclick="sharePage()">Share</a>
+      <a href="https://wa.me/201145450096?text=Hello%2C%20I%27m%20interested%20in%20creating%20a%20customized%20Bio%20Page.%20Please%20share%20with%20me%20the%20required%20details%20to%20get%20started.%0A%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D9%85%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D8%B1%D8%B3%D9%84%D9%88%D8%A7%20%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%D8%A9%20%D9%84%D9%84%D8%A8%D8%AF%D8%A1." class="menu-link" target="_blank">Make Your Bio Page</a>
+    </div>
+  </div>
+
+  <script>
+    const dragContainer = document.getElementById('drag-container');
+    let startY, startTop;
+
+    dragContainer.addEventListener('touchstart', e => {
+      startY = e.touches[0].clientY;
+      startTop = dragContainer.offsetTop;
+      dragContainer.classList.add('dragging');
+    });
+
+    dragContainer.addEventListener('touchmove', e => {
+      const delta = e.touches[0].clientY - startY;
+      let newTop = startTop + delta;
+
+      const minTop = window.innerHeight * 0.3;
+      const maxTop = window.innerHeight * 0.95;
+
+      newTop = Math.max(minTop, Math.min(newTop, maxTop));
+      dragContainer.style.top = `${newTop}px`;
+    });
+
+    dragContainer.addEventListener('touchend', () => {
+      dragContainer.classList.remove('dragging');
+    });
+
+    // Menu Toggle
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      const menu = document.getElementById("menuItems");
+      const overlay = document.getElementById("overlay");
+      const icon = document.getElementById("menuIcon");
+      const menuButton = document.querySelector('.menu-button');
+
+      isMenuOpen = !isMenuOpen;
+
+      if (isMenuOpen) {
+        menu.style.display = "flex";
+        overlay.style.display = "block";
+        icon.src = "menu (1).png";
+        menuButton.style.backgroundColor = "#000";
+        icon.style.filter = "none";
+      } else {
+        menu.style.display = "none";
+        overlay.style.display = "none";
+        icon.src = "menu (1).png";
+        menuButton.style.backgroundColor = "#000";
+        icon.style.filter = "none";
+      }
+    }
+
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          text: "Bio klick page",
+          url: "https://bio-klick.github.io/pierreibrahim/"  // 8 and last one - url client name (small letters no space )
+        }).then(() => {
+          console.log('Thanks for sharing!');
+        }).catch(console.error);
+      } else {
+        alert('Web Share API is not supported in your browser.');
+      }
+    }
+  document.getElementById("downloadContact").addEventListener("click", function () {
+    const vcfData = `BEGIN:VCARD
+VERSION:3.0
+FN:Pierre Ibrahim
+N:Ibrahim;Pierre;;;
+TITLE:Real Estate Expert
+TEL;TYPE=CELL:+201272660507
+END:VCARD`;
+
+    const blob = new Blob([vcfData], { type: "text/vcard" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Pierre Ibrahim.vcf";
+    link.click();
+  });
+  </script>
+</body>
+</html>
